@@ -326,6 +326,15 @@ export class Renderer {
   get drawCalls() { return this.renderer.info.render.calls; }
   get triangles() { return this.renderer.info.render.triangles; }
 
+  /**
+   * The underlying three.js WebXRManager. Consumers (Input, Xr) talk to the
+   * facade, not to the WebGLRenderer, so `xr` has to be reachable through it —
+   * `renderer.xr.getController(i)` is how the controllers get parented.
+   */
+  get xr() { return this.renderer.xr; }
+  get domElement() { return this.renderer.domElement; }
+  get info() { return this.renderer.info; }
+
   dispose() {
     window.removeEventListener('resize', this._onResize);
     this.renderer.setAnimationLoop(null);

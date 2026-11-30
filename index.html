@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0d1b2a" />
+<meta name="description" content="Angry Birds 2 VR — a complete WebXR remake of the modern Angry Birds 2 slingshot game built with Three.js and Cannon-es. Built for Oculus Go (3DoF) with a full desktop testing mode." />
+<title>Angry Birds 2 VR — WebXR Remake</title>
+<link rel="stylesheet" href="css/main.css" />
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+<div id="app">
+  <canvas id="scene"></canvas>
+
+  <!-- ============ LOADING SCREEN ============ -->
+  <div id="loading" class="layer">
+    <div class="load-sky"></div>
+    <div class="load-clouds">
+      <i class="c1"></i><i class="c2"></i><i class="c3"></i>
+    </div>
+    <div class="load-card">
+      <div class="load-logo">
+        <span class="lb-red">ANGRY</span><span class="lb-dark">BIRDS</span>
+        <span class="lb-two">2</span><span class="lb-vr">VR</span>
+      </div>
+      <div class="load-bar"><div id="load-fill" class="load-fill"></div></div>
+      <div id="load-msg" class="load-msg">Hatching eggs…</div>
+      <div class="load-tip" id="load-tip">TIP · Pull the slingshot back further to launch the bird faster.</div>
+    </div>
+    <div class="load-foot">Three.js · WebXR · Cannon-es &nbsp;|&nbsp; Fan-made non-commercial remake</div>
+  </div>
+
+  <!-- ============ DOM HUD (desktop + VR companion) ============ -->
+  <div id="hud" class="layer hud-hidden">
+    <button id="vr-button" class="vr-button" type="button">ENTER VR</button>
+
+    <div id="perf" class="perf">
+      <span id="perf-fps">-- fps</span>
+      <span id="perf-calls">-- draws</span>
+    </div>
+
+    <div id="crosshair" class="crosshair" aria-hidden="true"></div>
+
+    <div id="toast-wrap" class="toast-wrap"></div>
+
+    <div id="controls-help" class="controls-help">
+      <b>DESKTOP CONTROLS</b>
+      <div><span class="k">Drag</span> bird to pull &amp; aim · release to fire</div>
+      <div><span class="k">Space</span> bird ability in flight</div>
+      <div><span class="k">Right-drag</span> / <span class="k">Q</span><span class="k">E</span> look around</div>
+      <div><span class="k">1</span>–<span class="k">7</span> swap next bird · <span class="k">R</span> restart stage</div>
+      <div><span class="k">Esc</span> pause · <span class="k">H</span> hide this panel</div>
+    </div>
+  </div>
+
+  <!-- ============ FATAL ERROR ============ -->
+  <div id="fatal" class="layer fatal hidden">
+    <div class="fatal-card">
+      <h2>Something broke the nest</h2>
+      <p id="fatal-msg"></p>
+      <button id="fatal-reload" type="button">Reload</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
